@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 194 52% 96%;
+    --foreground: 216 33% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 33% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 33% 14%;
+    --primary: 190 87% 41%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 184 42% 91%;
+    --secondary-foreground: 216 33% 14%;
+    --muted: 190 38% 92%;
+    --muted-foreground: 214 16% 38%;
+    --accent: 168 60% 86%;
+    --accent-foreground: 216 33% 14%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 197 38% 84%;
+    --input: 197 38% 84%;
+    --ring: 190 87% 41%;
+    --radius: 0.9rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 14% -8%, rgba(45, 212, 191, 0.28), transparent 42%),
+      radial-gradient(circle at 85% 9%, rgba(56, 189, 248, 0.26), transparent 38%),
+      linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(235, 250, 252, 0.9));
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 14px 35px -16px rgba(15, 23, 42, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+  }
+
+  .radial-grid {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.1) 1px, transparent 0),
+      linear-gradient(150deg, rgba(6, 182, 212, 0.2), rgba(52, 211, 153, 0.08));
+    background-size: 26px 26px, 100% 100%;
+    background-position: -2px -2px, center;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-float {
+    animation: float 5.8s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 22s linear infinite;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
